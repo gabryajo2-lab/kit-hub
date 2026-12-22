@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#101d2e">
+<meta name="description" content="Kit Empire 3D: costruisci e gestisci il tuo negozio di maglie da calcio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Empire 26/27 — Football Store Tycoon</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#1b2b43;--line:#30445f;--txt:#eef4ff;--muted:#9eb0c8;--gold:#ffc95c;--green:#51dfa0;--red:#ff7788;--accent:#8be0ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#284b70 0,#111d30 48%,#080e18 100%);color:var(--txt);font:14px/1.45 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:10px 13px;background:var(--gold);color:#182234;font-weight:850;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.09);transform:translateY(-1px)}button:disabled{opacity:.38;cursor:not-allowed;transform:none}.btn2{background:#263b57;color:#eaf3ff;border:1px solid #47617f}.btnDanger{background:#512d3a;color:#ffdce2;border:1px solid #85465a}.btnGreen{background:#15523f;color:#d4ffeb;border:1px solid #298568}
+header{position:sticky;top:0;z-index:10;background:#09111feF;border-bottom:1px solid #30445e;backdrop-filter:blur(14px);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:1000;letter-spacing:1.5px;font-size:17px}.brand b{color:var(--gold)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:2px}
+.stats{display:flex;gap:7px;flex-wrap:wrap}.stat{background:#18283e;border:1px solid #354c69;border-radius:20px;padding:7px 10px;font-size:12px;white-space:nowrap}.stat strong{color:var(--gold)}
+main{max-width:1450px;margin:auto;padding:17px}.screen{display:none}.screen.active{display:block}.panel{background:linear-gradient(145deg,#192a41,#111d2e);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 12px 30px #0002}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}h1,h2,h3{margin:0 0 10px;line-height:1.2}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}h3{font-size:15px}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.divider{height:1px;background:#30445d;margin:12px 0}
+input,select{background:#0b1626;color:#edf4ff;border:1px solid #435b78;border-radius:9px;padding:9px;max-width:100%}input[type=color]{height:38px;width:58px;padding:3px}label{display:block;color:#b8c8dc;font-size:12px;margin:9px 0 5px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.nav button{background:#213650;color:#dceaff;border:1px solid #405977;font-size:12px}.nav button.active{background:var(--gold);color:#182234;border-color:var(--gold)}
+.shopChoice{min-height:180px;position:relative;overflow:hidden;border-radius:12px;margin-bottom:12px;background:linear-gradient(#84b3ca 0 53%,#536171 53% 56%,#9b8a76 56%)}.shopChoice:before{content:"";position:absolute;left:12%;right:12%;top:20px;bottom:15px;background:#d7d9d4;border:8px solid #465b70;box-shadow:0 12px 18px #0006}.shopChoice:after{content:"";position:absolute;left:39%;right:39%;bottom:15px;height:58px;background:#23384d;border:5px solid #536a7e}
+.shopChoice .awning{position:absolute;z-index:2;left:20%;right:20%;top:26px;height:34px;background:#18283b;color:var(--gold);text-align:center;font-weight:1000;letter-spacing:2px;padding:5px}.shopChoice .door{position:absolute;z-index:3;left:44%;bottom:15px;width:12%;height:62px;background:#385a70;border:4px solid #d5e0e5}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:14px}
+.shop3d{height:510px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #536b87;background:linear-gradient(#8db8ce 0 42%,#c6b89f 42% 46%,#75685c 46%);isolation:isolate}
+.shop3d:before{content:"";position:absolute;inset:43% 0 0;background:repeating-linear-gradient(90deg,#89765e 0 85px,#9c896d 86px 89px);transform:perspective(380px) rotateX(7deg);transform-origin:top}
+.storeInterior{position:absolute;left:5%;right:5%;top:8%;bottom:8%;background:var(--wall,#d9d5cb);border:12px solid #4d6279;box-shadow:0 20px 35px #0008;transform:perspective(1000px) rotateX(1deg);overflow:hidden}
+.ceiling{height:12%;background:linear-gradient(#293a50,#40566d);border-bottom:5px solid #17263a;display:flex;justify-content:space-around;align-items:center}
+.light{width:45px;height:7px;border-radius:50%;background:#fff1b7;box-shadow:0 0 18px 7px var(--led,#ffe08a)}
+.sign{height:13%;background:#101d2e;color:var(--led,#ffc95c);font-weight:1000;font-size:clamp(17px,3vw,30px);letter-spacing:3px;text-align:center;padding:5px;text-shadow:0 0 12px var(--led);border-bottom:5px solid #63758a}
+.windowShop{position:absolute;top:25%;bottom:0;left:0;right:0;background:linear-gradient(90deg,#b9dbe6 0,#d9e7e8 50%,#b5d3dd 100%);overflow:hidden}
+.backwall{position:absolute;inset:0 0 32%;background:linear-gradient(90deg,#d9d5cb,#f0ede5 50%,#d1ccc1)}
+.floor3d{position:absolute;left:0;right:0;bottom:0;height:35%;background:repeating-linear-gradient(90deg,var(--floor,#84674d) 0 72px,#ffffff20 73px 76px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.rack3d{position:absolute;bottom:28%;height:47%;width:26%;border:5px solid #293c51;border-top-width:7px;border-bottom-width:8px;background:#182b3d22;box-shadow:6px 6px 9px #0004}
+.rack3d.left{left:6%}.rack3d.right{right:6%}.rack3d:before{content:"";position:absolute;top:-8px;left:-5px;right:-5px;height:7px;background:#273a50}
+.hanger{position:absolute;top:10px;left:10px;width:29px;height:48px;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,85% 40%,78% 32%,78% 100%,22% 100%,22% 32%,15% 40%,0 20%);background:var(--shirt,#c7354c);filter:drop-shadow(2px 3px 2px #0005)}
+.hanger:nth-child(2){left:48px}.hanger:nth-child(3){left:86px}.hanger:nth-child(4){left:124px}
+.counter3d{position:absolute;left:35%;right:35%;bottom:24%;height:24%;background:linear-gradient(90deg,#69462f,#a0714d,#583b2a);border:7px solid #483326;box-shadow:0 10px 10px #0005;z-index:2}
+.counter3d:after{content:"💻";position:absolute;top:-36px;left:40%;font-size:24px}
+.manekin{position:absolute;left:47%;bottom:48%;height:65px;width:42px;border-radius:15px 15px 4px 4px;background:#253c55;z-index:1;box-shadow:0 0 0 5px #253c55}
+.logoWall{position:absolute;right:4%;top:7%;font-size:15px;font-weight:1000;color:#25364c}
+.plant{position:absolute;bottom:18%;left:30%;font-size:34px;z-index:2}.rug{position:absolute;bottom:2%;left:29%;width:42%;height:17%;border-radius:50%;background:#243c59;opacity:.5}
+.side .panel{margin-bottom:12px}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #30445d;padding:8px 0}.metric:last-child{border:0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin-top:12px}.product{display:flex;gap:11px;align-items:center}.shirt{width:56px;height:68px;flex:none;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,85% 42%,77% 33%,77% 100%,23% 100%,23% 33%,15% 42%,0 20%);background:var(--shirt);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:1000;text-shadow:0 1px 3px #000}
+.tag{display:inline-block;padding:3px 7px;border:1px solid #49617e;border-radius:20px;font-size:10px;color:#c5d5e8;margin:2px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #30445d}.item:last-child{border:0}
+.bar{height:9px;border-radius:10px;background:#0b1626;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#45d6a0,#b8ef85);border-radius:10px}
+.feed{max-height:180px;overflow:auto}.feed div{padding:7px 0;border-bottom:1px solid #2b3d55;font-size:12px;color:#bdcbe0}
+.toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#182234;padding:11px 18px;border-radius:12px;font-weight:900;box-shadow:0 8px 30px #0008;display:none;max-width:90%;text-align:center}
+.modalbg{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:20;padding:15px}.modal{max-width:500px;width:100%;background:#17263b;border:1px solid #526985;border-radius:16px;padding:18px}
+footer{text-align:center;padding:20px;color:#7286a1;font-size:11px}
+@media(max-width:850px){.gamegrid{grid-template-columns:1fr}.shop3d{height:430px}.stats{width:100%}header{position:relative}}
+@media(max-width:500px){main{padding:10px}.shop3d{height:360px}.storeInterior{border-width:7px;left:3%;right:3%}.rack3d{transform:scale(.75);transform-origin:bottom left}.rack3d.right{transform-origin:bottom right}.counter3d{left:32%;right:32%}.stat{font-size:11px;padding:6px 8px}}
+
+
+/* Kit Empire: visualizzazione 3D WebGL */
+#shopScene{background:radial-gradient(ellipse at 50% 30%,#253b56,#0a1321 75%);height:510px;touch-action:none}
+#shopScene .storeInterior{display:none}
+#threeStore{display:block;width:100%;height:100%;outline:0}
+#threeHint{position:absolute;left:12px;bottom:10px;padding:6px 9px;border-radius:8px;background:#07101dcc;color:#eaf4ff;font-size:11px;pointer-events:none}
+</style></head>
+<body>
+<header><div><div class="brand">⚽ KIT <b>EMPIRE</b></div><div class="subbrand">FOOTBALL STORE TYCOON • SEASON 26/27</div></div><div class="stats"><div class="stat">💶 <strong id="cashTop">€ 2.500</strong></div><div class="stat">⭐ Livello <strong id="levelTop">1</strong></div><div class="stat">📦 Stock <strong id="stockTop">0</strong></div><div class="stat">📅 Giorno <strong id="dayTop">1</strong></div></div></header>
+<main>
+<section id="start" class="screen active">
+<div class="panel" style="margin-bottom:14px"><div class="tiny gold">IL TUO IMPERO INIZIA QUI</div><h1>Apri il tuo primo football store.</h1><p class="muted">Scegli un locale, crea il tuo brand, ordina le divise, conquista i tifosi e costruisci una catena di negozi. Gestisci ogni euro: affitto, fornitori, prezzi e investimenti.</p><div class="row"><span class="tag">Gestione economica</span><span class="tag">Personalizzazione</span><span class="tag">Catalogo internazionale</span><span class="tag">Progressione negozio</span><span class="tag">Salvataggio automatico</span></div></div>
+<div class="grid" id="shopChoices"></div>
+</section>
+<section id="game" class="screen">
+<div class="nav" id="nav">
+<button class="active" data-tab="store">🏬 Negozio</button><button data-tab="computer">💻 Computer</button><button data-tab="supplier">🌐 Fornitore</button><button data-tab="decorate">🎨 Arreda</button><button data-tab="buildings">🏢 Edifici</button><button data-tab="staff">🧑‍💼 Personale</button>
+</div>
+<div id="tab-store" class="tab">
+<div class="row" style="margin-bottom:10px">
+<button class="btnGreen" onclick="saveNow()">💾 Salva</button>
+<button class="btn2" onclick="exportSave()">⬇️ Esporta backup</button>
+<button class="btn2" onclick="$('importFile').click()">⬆️ Importa backup</button>
+<input id="importFile" type="file" accept="application/json" style="display:none" onchange="importSave(event)">
+<span id="saveStatus" class="tiny">Salvataggio automatico attivo</span>
+</div>
+<div class="gamegrid">
+<div class="shop3d" id="shopScene"><canvas id="threeStore" aria-label="Negozio 3D"></canvas><div id="threeHint">Trascina per ruotare · rotella per zoom</div><div class="storeInterior" id="storeInterior"><div class="ceiling"><i class="light"></i><i class="light"></i><i class="light"></i></div><div class="sign" id="shopSign">KIT EMPIRE</div><div class="windowShop"><div class="backwall"></div><div class="rack3d left"><i class="hanger"></i><i class="hanger" style="--shirt:#eee"></i><i class="hanger" style="--shirt:#274b91"></i><i class="hanger" style="--shirt:#d9b13f"></i></div><div class="rack3d right"><i class="hanger" style="--shirt:#17734e"></i><i class="hanger" style="--shirt:#eee"></i><i class="hanger" style="--shirt:#b82d42"></i><i class="hanger" style="--shirt:#253b70"></i></div><div class="manekin"></div><div class="counter3d"></div><div class="plant">🪴</div><div class="rug"></div><div class="floor3d"></div><div class="logoWall" id="logoWall">⚽ KE</div></div></div></div>
+<div class="side"><div class="panel"><div class="between"><h3>📊 Panoramica</h3><span class="tag" id="shopLevelTag">Locale livello 1</span></div><div class="metric"><span>Reputazione</span><b id="repText">⭐ 1.0 / 5</b></div><div class="bar"><i id="repBar" style="width:20%"></i></div><div class="metric"><span>Clienti oggi</span><b id="customersToday">0</b></div><div class="metric"><span>Maglie vendute</span><b id="soldTotal">0</b></div><div class="metric"><span>Incasso totale</span><b class="green" id="revenueTotal">€ 0</b></div><div class="metric"><span>Negozio</span><b id="shopNameText">Kit Empire</b></div></div>
+<div class="panel"><h3>🎯 Prossimo traguardo</h3><p id="goalText" class="muted">Raggiungi € 4.500 per sbloccare il locale medio.</p><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="tiny" id="goalProgress">€ 0 / € 4.500</div></div>
+<div class="panel"><h3>🗞️ Notizie del negozio</h3><div id="newsFeed" class="feed"><div>Il tuo negozio è pronto ad accogliere i primi tifosi!</div></div><button class="btn2" style="width:100%;margin-top:8px" onclick="openDay()">▶ Apri / chiudi giornata</button></div>
+</div></div></div>
+<div id="tab-computer" class="tab" style="display:none">
+<div class="grid">
+<div class="panel"><h2>💻 Gestionale aziendale</h2><p class="muted">Tieni sotto controllo i conti del tuo negozio.</p><div class="metric"><span>Entrate complessive</span><b class="green" id="incomeText">€ 0</b></div><div class="metric"><span>Uscite complessive</span><b class="red" id="expenseText">€ 0</b></div><div class="metric"><span>Profitto netto</span><b id="profitText">€ 0</b></div><div class="metric"><span>Valore magazzino</span><b id="inventoryValue">€ 0</b></div><div class="metric"><span>Maglie vendute</span><b id="soldComputer">0</b></div></div>
+<div class="panel"><h2>📉 Bilancio giornaliero</h2><div class="metric"><span>Ultimo incasso</span><b id="lastRevenue">€ 0</b></div><div class="metric"><span>Costi ultimo giorno</span><b id="lastCost">€ 0</b></div><div class="metric"><span>Affitto al giorno</span><b id="rentText">€ 35</b></div><div class="metric"><span>Stipendi al giorno</span><b id="wageText">€ 0</b></div><p class="tiny">I clienti acquistano in base a reputazione, assortimento e livello del locale.</p></div>
+<div class="panel"><h2>💳 Prezzi di vendita</h2><p class="muted">Modifica il margine medio delle maglie.</p><label>Ricarico sul costo: <b id="marginValue">65%</b></label><input id="marginRange" type="range" min="25" max="140" value="65" style="width:100%" oninput="setMargin(this.value)"><p class="tiny">Un prezzo più alto aumenta il guadagno per maglia, ma può ridurre la domanda.</p></div>
+<div class="panel"><h2>📁 Registro attività</h2><div id="ledger" class="feed"><div>Nessuna operazione ancora.</div></div></div>
+</div></div>
+<div id="tab-supplier" class="tab" style="display:none">
+<div class="panel"><div class="between"><div><div class="tiny gold">KIT WHOLESALE NETWORK</div><h2>🌐 Portale fornitori</h2><p class="muted">Scegli il marchio, il campionato e la stagione. Ordina le maglie e riempi gli scaffali.</p></div><span class="tag">Catalogo demo 26/27</span></div>
+<div class="nav" id="brandTabs"></div>
+<div class="grid"><div><label>Campionato / Paese</label><select id="leagueSelect" onchange="renderCatalog()"></select></div><div><label>Collezione</label><select id="seasonSelect" onchange="renderCatalog()"><option value="2026/27">Stagione 2026/27</option><option value="Retro">Maglie retrò</option></select></div><div><label>Cerca squadra</label><input id="searchTeam" placeholder="Es. Palermo, Real Madrid..." oninput="renderCatalog()"></div></div>
+<div class="tiny" style="margin-top:10px">Ogni club presenta prima, seconda e terza maglia. I modelli e i prezzi sono elementi simulati del gioco, non un catalogo ufficiale verificato.</div><div id="catalog" class="products"></div></div>
+</div>
+<div id="tab-decorate" class="tab" style="display:none">
+<div class="grid">
+<div class="panel"><h2>🎨 Identità del tuo brand</h2><label>Nome negozio</label><input id="nameInput" maxlength="24" value="KIT EMPIRE" style="width:100%"><label>Logo / sigla</label><input id="logoInput" maxlength="8" value="KE" style="width:100%"><label>Colore pareti</label><input type="color" id="wallInput" value="#d9d5cb"><label>Colore LED</label><input type="color" id="ledInput" value="#ffc95c"><label>Colore pavimento</label><input type="color" id="floorInput" value="#84674d"><button style="width:100%;margin-top:10px" onclick="applyDesign()">Salva design</button></div>
+<div class="panel"><h2>🛋️ Arredamento acquistabile</h2><p class="muted">Aggiungi elementi per migliorare il negozio e attirare più clienti.</p><div id="furnitureList"></div></div>
+<div class="panel"><h2>🧾 Vetrina</h2><p class="muted">La vetrina è la prima cosa che vedono i tifosi. Migliora il suo livello per aumentare la reputazione.</p><div class="metric"><span>Livello vetrina</span><b id="windowLevel">1</b></div><div class="metric"><span>Bonus reputazione</span><b id="windowBonus">+0</b></div><button onclick="upgradeWindow()">Migliora vetrina — <span id="windowPrice">€ 250</span></button></div>
+</div></div>
+<div id="tab-buildings" class="tab" style="display:none"><div class="panel"><h2>🏢 Immobili commerciali</h2><p class="muted">Quando l'attività cresce puoi comprare un locale più grande. Il nuovo spazio aumenta clienti e capacità di magazzino.</p><div id="buildingList"></div></div></div>
+<div id="tab-staff" class="tab" style="display:none"><div class="grid">
+<div class="panel"><h2>🧑‍💼 Assumi personale</h2><p class="muted">I dipendenti aiutano a gestire più clienti. Ogni dipendente ha uno stipendio giornaliero.</p><div id="staffList"></div></div>
+<div class="panel"><h2>👥 Squadra attuale</h2><div class="metric"><span>Dipendenti</span><b id="staffCount">0</b></div><div class="metric"><span>Stipendi giornalieri</span><b id="staffWages">€ 0</b></div><div class="metric"><span>Bonus clienti</span><b id="staffBonus">+0</b></div></div>
+</div></div>
+</section>
+</main><footer>Kit Empire 26/27 • Simulatore gestionale per browser • I nomi di club e marchi sono utilizzati come riferimenti testuali nel gioco; divise e prezzi sono simulati.</footer>
+<div id="toast" class="toast"></div><div id="modalBg" class="modalbg"><div class="modal" id="modal"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const LEAGUES=["Serie A 🇮🇹","Serie B 🇮🇹","LaLiga 🇪🇸","Segunda 🇪🇸","Ligue 1 🇫🇷","Ligue 2 🇫🇷","Bundesliga 🇩🇪","2. Bundesliga 🇩🇪","Premier League 🏴","Championship 🏴","Svizzera 🇨🇭","Emirati 🇦🇪","Cina 🇨🇳","Finlandia 🇫🇮","Argentina 🇦🇷","Brasile 🇧🇷","USA 🇺🇸","Norvegia 🇳🇴","Belgio 🇧🇪","Austria 🇦🇹","Messico 🇲🇽","Qatar 🇶🇦","Paesi Bassi 🇳🇱","Turchia 🇹🇷"];
+const CLUBS={
+"Serie A 🇮🇹":["Inter","Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina","Bologna","Torino","Genoa","Palermo*"],
+"Serie B 🇮🇹":["Palermo","Sampdoria","Bari","Spezia","Modena","Cesena","Empoli","Frosinone","Pisa","Sassuolo"],
+"LaLiga 🇪🇸":["Real Madrid","Barcelona","Atlético Madrid","Sevilla","Valencia","Villarreal","Real Sociedad","Athletic Club"],
+"Segunda 🇪🇸":["Deportivo","Zaragoza","Sporting Gijón","Málaga","Granada"],
+"Ligue 1 🇫🇷":["PSG","Marseille","Lyon","Monaco","Lille","Nice"],
+"Ligue 2 🇫🇷":["Saint-Étienne","Bordeaux","Caen","Troyes"],
+"Bundesliga 🇩🇪":["Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Stuttgart","Eintracht Frankfurt"],
+"2. Bundesliga 🇩🇪":["Hamburg","Schalke 04","Hertha Berlin","Hannover 96"],
+"Premier League 🏴":["Arsenal","Liverpool","Manchester City","Manchester United","Chelsea","Tottenham","Newcastle","Aston Villa","Everton"],
+"Championship 🏴":["Leeds United","Burnley","Sheffield United","West Brom","Sunderland"],
+"Svizzera 🇨🇭":["Basel","Young Boys","Zurich","Servette"],
+"Emirati 🇦🇪":["Al Ain","Al Wasl","Shabab Al Ahli"],
+"Cina 🇨🇳":["Shanghai Port","Beijing Guoan","Shandong Taishan"],
+"Finlandia 🇫🇮":["HJK Helsinki","KuPS","Ilves"],
+"Argentina 🇦🇷":["Boca Juniors","River Plate","Racing Club","Independiente"],
+"Brasile 🇧🇷":["Flamengo","Palmeiras","Santos","Corinthians","São Paulo"],
+"USA 🇺🇸":["Inter Miami","LA Galaxy","LAFC","New York City"],
+"Norvegia 🇳🇴":["Bodø/Glimt","Rosenborg","Molde"],
+"Belgio 🇧🇪":["Club Brugge","Anderlecht","Genk","Antwerp"],
+"Austria 🇦🇹":["Red Bull Salzburg","Rapid Wien","Austria Wien"],
+"Messico 🇲🇽":["Club América","Chivas","Cruz Azul","Tigres"],
+"Qatar 🇶🇦":["Al Sadd","Al Duhail","Al Rayyan"],
+"Paesi Bassi 🇳🇱":["Ajax","PSV","Feyenoord","AZ Alkmaar"],
+"Turchia 🇹🇷":["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"]
+};
+const COLORS=["#173f91","#f1f1ed","#c7354b","#e1bd3c","#16734f","#252d39","#6a3e91","#e8752d"];
+const BRANDS=["NIKE","ADIDAS","PUMA","OTHERS","CHOOSE LEAGUE"];
+const STARTERS=[{name:"Corner Street",desc:"Un piccolo locale accogliente, perfetto per cominciare.",capacity:14,rent:35},{name:"City Mini Shop",desc:"Una vetrina su una strada commerciale.",capacity:16,rent:45},{name:"Stadium Point",desc:"Vicino allo stadio: più tifosi, più affitto.",capacity:15,rent:55,customerBonus:2}];
+const FURNITURE=[{name:"Stand doppio",price:180,bonus:1,icon:"🧥"},{name:"Striscia LED",price:120,bonus:1,icon:"💡"},{name:"Faretti premium",price:220,bonus:1,icon:"✨"},{name:"Manichino da vetrina",price:260,bonus:2,icon:"🧍"},{name:"Divanetto clienti",price:300,bonus:1,icon:"🛋️"},{name:"Parete trofei",price:450,bonus:2,icon:"🏆"},{name:"Schermo risultati",price:550,bonus:2,icon:"📺"},{name:"Cassa automatica",price:700,bonus:3,icon:"🖥️"}];
+const BUILDINGS=[{name:"Locale medio",price:4500,level:2,capacity:26,rent:95,desc:"Più spazio, seconda zona esposizione."},{name:"Store moderno",price:12000,level:3,capacity:45,rent:190,desc:"Vetrina ampia e reparto retrò."},{name:"Flagship store",price:30000,level:4,capacity:75,rent:380,desc:"Il tuo negozio di riferimento in città."},{name:"Mega store",price:65000,level:5,capacity:120,rent:700,desc:"Un vero tempio delle maglie da calcio."}];
+const STAFF=[{name:"Commesso junior",price:350,wage:22,bonus:2},{name:"Commesso esperto",price:900,wage:40,bonus:4},{name:"Responsabile vendite",price:2200,wage:75,bonus:7}];
+let S={cash:2500,level:1,day:1,stock:[],income:0,expenses:0,sold:0,rep:1,customers:0,revenue:0,shop:null,brand:"NIKE",margin:65,decor:[],staff:[],window:1,lastRevenue:0,lastCost:0,shopName:"KIT EMPIRE",logo:"KE",wall:"#d9d5cb",led:"#ffc95c",floor:"#84674d",ledger:[],news:["Il tuo negozio è pronto: è ora di aprire!"]};
+const $=id=>document.getElementById(id);const fmt=n=>"€ "+Math.floor(n).toLocaleString("it-IT");
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",2400)}
+function addLedger(t){S.ledger.unshift("Giorno "+S.day+" — "+t);S.ledger=S.ledger.slice(0,30)}
+function addNews(t){S.news.unshift("G"+S.day+" — "+t);S.news=S.news.slice(0,12)}
+function save(){try{localStorage.setItem("kitEmpireSave",JSON.stringify(S))}catch(e){}}
+function load(){try{let x=localStorage.getItem("kitEmpireSave");if(x){let v=JSON.parse(x);S={...S,...v};return true}}catch(e){}return false}
+function showScreen(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("active"));$(id).classList.add("active")}
+function chooseShop(i){S.shop=STARTERS[i];showScreen("game");initGame();addNews("Hai inaugurato "+S.shop.name+".");toast("Benvenuto nel mondo di Kit Empire!");save()}
+function renderStart(){$("shopChoices").innerHTML=STARTERS.map((x,i)=>`<div class="panel"><div class="shopChoice"><div class="awning">${["CORNER STREET","CITY MINI","STADIUM POINT"][i]}</div><div class="door"></div></div><h2>${x.name}</h2><p class="muted">${x.desc}</p><div class="metric"><span>Capienza magazzino</span><b>${x.capacity} maglie</b></div><div class="metric"><span>Affitto giornaliero</span><b>${fmt(x.rent)}</b></div><div class="metric"><span>Bonus clienti</span><b>+${x.customerBonus||0}</b></div><button style="width:100%;margin-top:10px" onclick="chooseShop(${i})">Scegli questo locale</button></div>`).join("")}
+function initGame(){setupTabs();renderBrandTabs();$("leagueSelect").innerHTML=LEAGUES.map(x=>`<option>${x}</option>`).join("");$("nameInput").value=S.shopName;$("logoInput").value=S.logo;$("wallInput").value=S.wall;$("ledInput").value=S.led;$("floorInput").value=S.floor;$("marginRange").value=S.margin;renderAll();init3DStore()}
+function setupTabs(){document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.style.display="none");$("tab-"+b.dataset.tab).style.display="block";if(b.dataset.tab==="supplier")renderCatalog()})}
+function renderBrandTabs(){$("brandTabs").innerHTML=BRANDS.map(b=>`<button class="${S.brand===b?'active':''}" onclick="S.brand='${b}';renderBrandTabs();renderCatalog()">${b}</button>`).join("")}
+function renderCatalog(){let league=$("leagueSelect").value||LEAGUES[0],retro=$("seasonSelect").value==="Retro",search=($("searchTeam").value||"").toLowerCase();let clubs=retro?["Real Madrid 2002","Milan 2007","Barcelona 2011","Inter 2010","Juventus 1996","Palermo 2004","Brazil 2002","Argentina 1986","Manchester United 1999","Arsenal 2004"]:CLUBS[league]||["Club locale A","Club locale B","Club locale C","Club locale D"];clubs=clubs.filter(c=>c.toLowerCase().includes(search));let brand=S.brand==="CHOOSE LEAGUE"?"OTHERS":S.brand;let html="";clubs.forEach((club,i)=>[1,2,3].forEach(n=>{let color=COLORS[(i+n-1)%COLORS.length],cost=retro?36:42;if(brand==="ADIDAS")cost+=2;if(brand==="PUMA")cost+=1;let key=club+"|"+brand+"|"+(retro?"Retro":"2026/27")+"|"+n;html+=`<div class="panel product"><div class="shirt" style="--shirt:${color}">${n}ª</div><div style="min-width:0;flex:1"><b>${club}</b><div class="tiny">${brand} • ${retro?"Retrò":"2026/27"}</div><div class="gold" style="font-weight:900;margin:3px 0">${fmt(cost)} <span class="tiny">prezzo fornitore</span></div><button onclick="orderShirt('${encodeURIComponent(key)}','${color}',${cost})">Ordina</button></div></div>`}));$("catalog").innerHTML=html||'<div class="panel">Nessun risultato. Prova un altro nome o campionato.</div>'}
+function orderShirt(key,color,cost){let cap=S.shop.capacity+(S.level-1)*12;if(S.stock.length>=cap){toast("Magazzino pieno! Espandi il locale.");return}if(S.cash<cost){toast("Fondi insufficienti per questo ordine.");return}let [team,brand,season,num]=decodeURIComponent(key).split("|");S.cash-=cost;S.expenses+=cost;S.stock.push({team,brand,season,num:Number(num),cost,color});addLedger("Ordine fornitore: "+team+" ("+num+"ª maglia), "+fmt(cost));addNews("È arrivato un ordine di "+team+".");renderAll();save();toast("Ordine confermato: "+team+"!")}
+function applyDesign(){S.shopName=$("nameInput").value.trim()||"KIT EMPIRE";S.logo=$("logoInput").value.trim()||"KE";S.wall=$("wallInput").value;S.led=$("ledInput").value;S.floor=$("floorInput").value;applyScene();renderAll();save();toast("Il tuo brand è stato aggiornato!")}
+function applyScene(){$("storeInterior").style.setProperty("--wall",S.wall);$("storeInterior").style.setProperty("--led",S.led);$("storeInterior").style.setProperty("--floor",S.floor);$("shopSign").textContent=S.shopName.toUpperCase();$("logoWall").textContent="⚽ "+S.logo}
+function buyFurniture(i){let f=FURNITURE[i];if(S.decor.includes(i)){toast("Hai già questo arredo.");return}if(S.cash<f.price){toast("Non hai abbastanza fondi.");return}S.cash-=f.price;S.expenses+=f.price;S.decor.push(i);addLedger("Arredo acquistato: "+f.name+" ("+fmt(f.price)+")");addNews("Hai migliorato il negozio con: "+f.name+".");renderAll();save();toast(f.name+" installato!")}
+function renderFurniture(){$("furnitureList").innerHTML=FURNITURE.map((f,i)=>`<div class="item"><div><b>${f.icon} ${f.name}</b><div class="tiny">Bonus reputazione +${f.bonus} • ${fmt(f.price)}</div></div>${S.decor.includes(i)?'<span class="green">Installato ✓</span>':`<button onclick="buyFurniture(${i})">Compra</button>`}</div>`).join("")}
+function upgradeWindow(){let price=S.window*250;if(S.cash<price){toast("Fondi insufficienti.");return}S.cash-=price;S.expenses+=price;S.window++;S.rep=Math.min(5,S.rep+.15);addLedger("Vetrina migliorata: "+fmt(price));renderAll();save();toast("Vetrina migliorata!")}
+function buyBuilding(i){let b=BUILDINGS[i];if(S.level>=b.level){toast("Hai già raggiunto questo livello.");return}if(S.cash<b.price){toast("Ti servono "+fmt(b.price)+".");return}S.cash-=b.price;S.expenses+=b.price;S.level=b.level;S.shop={...S.shop,name:b.name,capacity:b.capacity,rent:b.rent};S.rep=Math.min(5,S.rep+.35);addLedger("Acquistato "+b.name+" per "+fmt(b.price));addNews("NUOVO LOCALE! Hai aperto "+b.name+".");renderAll();save();toast("Nuovo negozio sbloccato!")}
+function hire(i){let p=STAFF[i];if(S.staff.includes(i)){toast("Questo dipendente è già assunto.");return}if(S.cash<p.price){toast("Fondi insufficienti.");return}S.cash-=p.price;S.expenses+=p.price;S.staff.push(i);addLedger("Assunto: "+p.name+" ("+fmt(p.price)+")");renderAll();save();toast(p.name+" assunto!")}
+function setMargin(v){S.margin=Number(v);$("marginValue").textContent=v+"%";save()}
+function openDay(){let staffBonus=S.staff.reduce((a,i)=>a+STAFF[i].bonus,0),decorBonus=S.decor.reduce((a,i)=>a+FURNITURE[i].bonus,0),windowBonus=(S.window-1)*.25;let demand=Math.max(1,Math.floor((2+S.rep*1.6+S.level*1.8+staffBonus+decorBonus*.4+(S.shop.customerBonus||0)+Math.random()*3)*(0.8+Math.random()*.4)));let sold=Math.min(S.stock.length,demand),earned=0;for(let i=0;i<sold;i++){let item=S.stock.shift(),price=Math.round(item.cost*(1+S.margin/100));earned+=price}let rent=S.shop.rent||35,wages=S.staff.reduce((a,i)=>a+STAFF[i].wage,0),cost=rent+wages;S.cash+=earned-cost;S.income+=earned;S.expenses+=cost;S.revenue+=earned;S.sold+=sold;S.customers=sold;S.lastRevenue=earned;S.lastCost=cost;S.day++;if(sold>0)S.rep=Math.min(5,S.rep+.035*sold+windowBonus*.025);let summary=`Hai venduto ${sold} maglie: incasso ${fmt(earned)}. Costi giornalieri ${fmt(cost)}.`;addLedger("Vendite: "+fmt(earned)+" • Costi: "+fmt(cost));addNews(summary);if(sold===0)addNews("Oggi pochi clienti: prova a rifornire gli scaffali e migliorare il negozio.");renderAll();save();modal("📅 Fine giornata",`<p>${summary}</p><div class="metric"><span>Risultato giornata</span><b class="${earned-cost>=0?'green':'red'}">${earned>=cost?'+':'−'}${fmt(Math.abs(earned-cost))}</b></div><div class="metric"><span>Clienti serviti</span><b>${sold}</b></div><div class="metric"><span>Maglie rimaste in magazzino</span><b>${S.stock.length}</b></div><button style="width:100%;margin-top:12px" onclick="closeModal()">Continua</button>`)}
+function modal(title,body){$("modal").innerHTML=`<h2>${title}</h2>${body}`;$("modalBg").style.display="grid"}function closeModal(){$("modalBg").style.display="none"}
+function renderBuildings(){$("buildingList").innerHTML=BUILDINGS.map((b,i)=>`<div class="item"><div style="flex:1"><b>${b.name}</b><div class="tiny">${b.desc}</div><div class="tiny">Capienza ${b.capacity} • Affitto ${fmt(b.rent)}/giorno • Livello ${b.level}</div><b class="gold">${fmt(b.price)}</b></div><button ${S.level>=b.level?'disabled':''} onclick="buyBuilding(${i})">${S.level>=b.level?'Sbloccato':'Acquista'}</button></div>`).join("")}
+function renderStaff(){$("staffList").innerHTML=STAFF.map((p,i)=>`<div class="item"><div><b>${p.name}</b><div class="tiny">Assunzione ${fmt(p.price)} • Stipendio ${fmt(p.wage)}/giorno • +${p.bonus} clienti</div></div>${S.staff.includes(i)?'<span class="green">Assunto ✓</span>':`<button onclick="hire(${i})">Assumi</button>`}</div>`).join("");let wages=S.staff.reduce((a,i)=>a+STAFF[i].wage,0),bonus=S.staff.reduce((a,i)=>a+STAFF[i].bonus,0);$("staffCount").textContent=S.staff.length;$("staffWages").textContent=fmt(wages);$("staffBonus").textContent="+"+bonus}
+function renderLedger(){$("ledger").innerHTML=S.ledger.length?S.ledger.map(x=>`<div>${x}</div>`).join(""):'<div>Nessuna operazione ancora.</div>';$("newsFeed").innerHTML=S.news.map(x=>`<div>${x}</div>`).join("")}
+function renderAll(){applyScene();$("cashTop").textContent=fmt(S.cash);$("levelTop").textContent=S.level;$("stockTop").textContent=S.stock.length;$("dayTop").textContent=S.day;$("repText").textContent="⭐ "+S.rep.toFixed(1)+" / 5";$("repBar").style.width=(S.rep/5*100)+"%";$("customersToday").textContent=S.customers;$("soldTotal").textContent=S.sold;$("revenueTotal").textContent=fmt(S.revenue);$("shopNameText").textContent=S.shopName;$("shopLevelTag").textContent="Locale livello "+S.level;$("incomeText").textContent=fmt(S.income);$("expenseText").textContent=fmt(S.expenses);$("profitText").textContent=fmt(S.income-S.expenses);$("inventoryValue").textContent=fmt(S.stock.reduce((a,x)=>a+x.cost,0));$("soldComputer").textContent=S.sold;$("lastRevenue").textContent=fmt(S.lastRevenue);$("lastCost").textContent=fmt(S.lastCost);$("rentText").textContent=fmt(S.shop.rent||35);$("wageText").textContent=fmt(S.staff.reduce((a,i)=>a+STAFF[i].wage,0));$("marginValue").textContent=S.margin+"%";$("windowLevel").textContent=S.window;$("windowBonus").textContent="+"+((S.window-1)*.25).toFixed(2);$("windowPrice").textContent=fmt(S.window*250);let next=BUILDINGS.find(b=>b.level>S.level),goal=next?next.price:100000; $("goalText").textContent=next?`Obiettivo: ${next.name} (${fmt(next.price)}).`:"Sei al massimo livello! Punta a diventare una catena.";let pct=next?Math.min(100,S.cash/goal*100):100;$("goalBar").style.width=pct+"%";$("goalProgress").textContent=fmt(S.cash)+" / "+fmt(goal);renderFurniture();renderBuildings();renderStaff();renderLedger()}
+function resetGame(){modal("Nuova partita","<p>Vuoi cancellare i progressi salvati e ricominciare?</p><div class='row'><button class='btnDanger' onclick='localStorage.removeItem(\"kitEmpireSave\");location.reload()'>Sì, ricomincia</button><button class='btn2' onclick='closeModal()'>Annulla</button></div>")}
+renderStart();
+if(load()&&S.shop){showScreen("game");initGame();toast("Partita caricata!")}
+
+// --- Salvataggi affidabili: autosave, backup JSON e ripristino ---
+function saveNow(){
+  try{
+    localStorage.setItem("kitEmpireSave",JSON.stringify(S));
+    const el=$("saveStatus"); if(el) el.textContent="Salvato alle "+new Date().toLocaleTimeString("it-IT");
+    toast("Partita salvata!");
+  }catch(e){toast("Salvataggio non riuscito: memoria del browser piena.");}
+}
+function exportSave(){
+  try{
+    const blob=new Blob([JSON.stringify({game:"Kit Empire",version:2,savedAt:new Date().toISOString(),data:S},null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="kit-empire-backup.json";a.click();URL.revokeObjectURL(url);
+    toast("Backup esportato!");
+  }catch(e){toast("Impossibile creare il backup.");}
+}
+function importSave(ev){
+  const file=ev.target.files&&ev.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const obj=JSON.parse(reader.result),data=obj.data||obj;
+      if(!data||typeof data!=="object"||!("cash" in data)||!("day" in data))throw new Error("file non valido");
+      S={...S,...data}; save(); initGame(); showScreen("game"); toast("Backup caricato correttamente!");
+    }catch(e){toast("Backup non valido o danneggiato.");}
+    ev.target.value="";
+  };
+  reader.readAsText(file);
+}
+window.addEventListener("beforeunload",()=>{try{localStorage.setItem("kitEmpireSave",JSON.stringify(S))}catch(e){}});
+setInterval(()=>{if(typeof S!=="undefined"&&S.shop){try{localStorage.setItem("kitEmpireSave",JSON.stringify(S));const el=$("saveStatus");if(el)el.textContent="Autosave · "+new Date().toLocaleTimeString("it-IT")}catch(e){}}},15000);
+
+// --- Negozio 3D real-time con Three.js ---
+let threeRenderer,threeScene,threeCamera,threeRoot,threeDrag=null,threeYaw=0.25,threePitch=0.22,threeZoom=1;
+function init3DStore(){
+  const canvas=$("threeStore"); if(!canvas||!window.THREE)return;
+  if(threeRenderer){threeRenderer.dispose();threeRenderer=null;}
+  threeScene=new THREE.Scene(); threeScene.background=new THREE.Color(0x17263b);
+  threeCamera=new THREE.PerspectiveCamera(42,1,0.1,100); threeCamera.position.set(7,6,9);
+  threeRenderer=new THREE.WebGLRenderer({canvas,antialias:true});
+  threeRenderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  threeRenderer.shadowMap.enabled=true;threeRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  threeRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  threeRoot=new THREE.Group();threeScene.add(threeRoot);
+  threeScene.add(new THREE.HemisphereLight(0xc9e6ff,0x51402f,2));
+  const key=new THREE.DirectionalLight(0xffedcf,3.1);key.position.set(-4,9,5);key.castShadow=true;threeScene.add(key);
+  const fill=new THREE.PointLight(0x70cfff,24,16);fill.position.set(2,4,-2);threeScene.add(fill);
+  const mat=(color,rough=.75,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+  const floorColor=(S.floor||"#89765e");
+  const floor= new THREE.Mesh(new THREE.BoxGeometry(10,.25,9),mat(floorColor));floor.position.y=-.13;floor.receiveShadow=true;threeRoot.add(floor);
+  const wallColor=(S.wall||"#d9d5cb");
+  const back=new THREE.Mesh(new THREE.BoxGeometry(10,5,.22),mat(wallColor));back.position.set(0,2.4,-4.4);back.castShadow=true;threeRoot.add(back);
+  const left=new THREE.Mesh(new THREE.BoxGeometry(.22,5,8.8),mat(wallColor));left.position.set(-4.9,2.4,0);threeRoot.add(left);
+  const right=new THREE.Mesh(new THREE.BoxGeometry(.22,5,8.8),mat(wallColor));right.position.set(4.9,2.4,0);threeRoot.add(right);
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(4.5,.75,.18),mat(S.led||"#ffc95c",.35,.2));sign.position.set(0,4.35,-4.22);threeRoot.add(sign);
+  // Scritta luminosa, realizzata come targhetta leggibile nel negozio.
+  const signText=makeTextSprite((S.shopName||"KIT EMPIRE").toUpperCase(),S.led||"#ffc95c");signText.position.set(0,4.35,-4.08);signText.scale.set(4.1,.55,1);threeRoot.add(signText);
+  // Espositori metallici e maglie appese.
+  function box(w,h,d,x,y,z,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;threeRoot.add(m);return m;}
+  const metal=mat(0x34495e,.35,.8),wood=mat(0x765338),white=mat(0xf0f2f4),colors=[0x174b9b,0xe9e9e9,0xc92d43,0x168054,0xf2bd35,0x242b43,0x8c4ac1,0x111111];
+  [-3.1,3.1].forEach((x,side)=>{
+    box(.12,2.7,.12,x,1.35,-1.7,metal);box(.12,2.7,.12,x,1.35,1.2,metal);box(.18,.12,3.1,x,2.65,-.25,metal);
+    for(let i=0;i<5;i++){
+      const z=-1.35+i*.55,c=colors[(i+side*3)%colors.length];
+      box(.58,.68,.07,x,1.92,z,mat(c,.6));
+      // Collo e gruccia
+      box(.25,.045,.045,x,2.31,z,white);
+    }
+    box(.9,.13,3.5,x,.25,-.25,wood);
+  });
+  // Banco cassa
+  box(2.6,1.05,1.05,0,.53,2.45,wood);box(2.25,.12,.9,0,1.1,2.45,mat(0x26394e,.3));
+  box(.55,.38,.12,0,1.35,2.1,mat(0x111a26,.2,.3));
+  // Manichino stilizzato
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,1.35,12),mat(0x202c3d));body.position.set(0,1.45,-1.5);threeRoot.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.27,16,12),mat(0xd2a47d));head.position.set(0,2.3,-1.5);threeRoot.add(head);
+  // Faretti sul soffitto
+  for(let i=-1;i<=1;i++){const lamp=new THREE.PointLight(0xffe6a8,14,7);lamp.position.set(i*2.7,4.65,0);threeRoot.add(lamp);}
+  const resize=()=>{if(!threeRenderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;threeRenderer.setSize(w,h,false);threeCamera.aspect=w/h;threeCamera.updateProjectionMatrix();};
+  new ResizeObserver(resize).observe(canvas);resize();
+  const updateCamera=()=>{const r=11/threeZoom;threeCamera.position.set(Math.sin(threeYaw)*r,4+Math.sin(threePitch)*r*.35,Math.cos(threeYaw)*r);threeCamera.lookAt(0,2,0);};
+  updateCamera();
+  canvas.onpointerdown=e=>{threeDrag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};
+  canvas.onpointermove=e=>{if(!threeDrag)return;threeYaw-=(e.clientX-threeDrag.x)*.008;threePitch=Math.max(-.35,Math.min(.8,threePitch+(e.clientY-threeDrag.y)*.006));threeDrag={x:e.clientX,y:e.clientY};updateCamera();};
+  canvas.onpointerup=canvas.onpointercancel=()=>threeDrag=null;
+  canvas.onwheel=e=>{e.preventDefault();threeZoom=Math.max(.65,Math.min(1.7,threeZoom*(e.deltaY>0?.92:1.08)));updateCamera();};
+  const animate=()=>{if(!threeRenderer)return;threeRenderer.render(threeScene,threeCamera);requestAnimationFrame(animate);};animate();
+}
+function makeTextSprite(text,color){
+  const c=document.createElement("canvas");c.width=1024;c.height=160;const x=c.getContext("2d");
+  x.fillStyle="#101d2e";x.fillRect(0,0,c.width,c.height);x.font="bold 78px Arial";x.textAlign="center";x.textBaseline="middle";x.shadowColor=color;x.shadowBlur=22;x.fillStyle=color;x.fillText(text,512,82,980);
+  const texture=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:false}));return sprite;
+}
+</script><script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>

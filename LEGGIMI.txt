@@ -1,0 +1,17 @@
+KIT EMPIRE 3D — PACCHETTO APP ANDROID (PWA)
+
+Questo pacchetto trasforma il gioco in una Progressive Web App installabile.
+
+IMPORTANTE:
+- Non è un APK: si installa da Chrome tramite "Installa app" o "Aggiungi a schermata Home".
+- Per installarla, i file devono essere pubblicati su un indirizzo HTTPS.
+- Il salvataggio automatico resta sul dispositivo/browser. Usa "Esporta backup" per conservare o trasferire la partita.
+- La scena 3D usa Three.js da CDN, quindi al primo avvio è necessaria Internet.
+
+PASSAGGI:
+1. Pubblica TUTTI i file di questa cartella su un hosting HTTPS (ad esempio GitHub Pages).
+2. Apri il link HTTPS con Chrome su Android.
+3. Apri il menu ⋮ e scegli "Installa app" oppure "Aggiungi a schermata Home".
+4. Avvia Kit Empire dall'icona creata.
+
+Per aggiornare il gioco, sostituisci i file sullo stesso hosting.
